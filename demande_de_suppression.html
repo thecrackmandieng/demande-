@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demande de suppression de compte — AfricaRent</title>
+  <style>
+    /* Style simple, responsive et lisible */
+    :root{--accent:#0b704a;--bg:#f7f9f8;--card:#ffffff}
+    body{font-family:Inter,system-ui,Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:#0b1820;line-height:1.45}
+    .container{max-width:880px;margin:32px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06593a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:1.5rem;margin:0}
+    p.lead{color:#234;opacity:.9}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(3,15,10,.06);margin-top:18px}
+    label{display:block;margin-top:12px;font-weight:600}
+    input[type="text"], input[type="email"], textarea, select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e0e6e4;background:#fff;
+      box-sizing:border-box;font-size:0.95rem
+    }
+    .note{font-size:.9rem;color:#444;margin-top:6px}
+    .muted{color:#666;font-size:.9rem}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;margin-top:12px}
+    .btn.secondary{background:#e6f4ef;color:#064c33}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+    .checkbox-list label{display:flex;align-items:flex-start;gap:8px}
+    .small{font-size:.88rem}
+    .danger{color:#902; font-weight:700}
+    footer{margin-top:22px;font-size:.9rem;color:#4a5}
+  </style>
+</head>
+<body>
+  <main class="container" aria-labelledby="title">
+    <header>
+      <div class="logo" aria-hidden="true">A</div>
+      <div>
+        <h1 id="title">Demande de suppression de compte — <span id="appName">AfricaRent</span></h1>
+        <p class="lead">Développeur : <strong id="devName">moustapha-dieng</strong></p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="intent">
+      <h2 id="intent">Comment demander la suppression de votre compte</h2>
+      <p class="muted">
+        Pour demander la suppression de votre compte et des données associées, remplissez le formulaire ci-dessous ou envoyez un e-mail à <a href="moustaphadieng0405@gmail.com">moustaphadieng0405@gmail.com</a> depuis l'adresse e-mail liée à votre compte.
+      </p>
+
+      <form id="deleteForm" action="/account/delete-request" method="POST" novalidate>
+        <!-- NOTE: remplace /account/delete-request par ton endpoint serveur réel -->
+        <label for="identifier">Identifiant du compte (e-mail, numéro de téléphone ou ID utilisateur)</label>
+        <input id="identifier" name="identifier" type="text" required placeholder="ex : moustapha@example.com ou +22177XXXXXXX" />
+
+        <div class="grid">
+          <div>
+            <label for="authMethod">Méthode d'authentification utilisée</label>
+            <select id="authMethod" name="auth_method" required>
+              <option value="">-- choisissez --</option>
+              <option>Mot de passe</option>
+              <option>Mot de passe + 2FA</option>
+              <option>OTP (code SMS/e-mail)</option>
+              <option>Biométrie</option>
+              <option>OAuth (Google/Facebook/...)</option>
+            </select>
+            <p class="note">Nous pouvons demander une preuve d'identité si nécessaire (par ex. confirmer l'e-mail ou envoyer un code).</p>
+          </div>
+
+          <div>
+            <label for="contact">E-mail de contact (si différent)</label>
+            <input id="contact" name="contact_email" type="email" placeholder="optionnel — pour suivi" />
+          </div>
+        </div>
+
+        <label for="reason">Raison (optionnel)</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Dites-nous pourquoi vous supprimez le compte (facultatif)"></textarea>
+
+        <label class="small" style="margin-top:14px">
+          <input type="checkbox" id="confirmCheckbox" required />
+          <span style="margin-left:8px">Je confirme être le propriétaire du compte et demande la suppression des données listées ci-dessous.</span>
+        </label>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn">Demander suppression</button>
+          <a href="mailto:privacy@[tondomaine].com?subject=Demande%20suppression%20compte" class="btn secondary">Envoyer par e-mail</a>
+        </div>
+
+        <p id="formResult" class="muted small" style="margin-top:10px;display:none;"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="what">
+      <h2 id="what">Que supprimons-nous et que conservons-nous ?</h2>
+      <p class="muted">
+        <strong>Types de données supprimées sur demande :</strong>
+      </p>
+      <ul>
+        <li>Informations de profil : nom d’utilisateur, pseudonyme, avatar, bio.</li>
+        <li>Adresse e-mail et numéro de téléphone (liés au compte).</li>
+        <li>Données de connexion : identifiants, jetons d'authentification associés au compte.</li>
+        <li>Données utilisateur créées explicitement : messages, publications, réservations, fichiers téléchargés (sauf mention contraire ci-dessous).</li>
+      </ul>
+
+      <p class="muted">
+        <strong>Types de données pouvant être conservées (anonymisées ou pour obligations légales) :</strong>
+      </p>
+      <ul>
+        <li>Données liées à des obligations légales ou fiscales (p. ex. facturation) — conservées pendant <strong id="retentionLegal">5 ans</strong> ou selon la loi applicable.</li>
+        <li>Données d’usage agrégées/anonymisées (statistiques) — conservées indéfiniment de façon anonymisée.</li>
+        <li>Copies de sauvegarde chiffrées — conservées temporairement pour restauration (maximum <strong id="retentionBackup">90 jours</strong>), puis purgées conformément à notre politique de sauvegarde.</li>
+      </ul>
+
+      <p class="note">
+        Si une suppression complète est impossible pour des raisons techniques (ex. données référencées dans des fichiers système immuables),
+        nous supprimerons les attributs personnels et conserverons uniquement une version <em>anonymisée</em>.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="methods">
+      <h2 id="methods">Méthodes de création de compte prises en charge</h2>
+      <p class="muted">Cochez les méthodes réellement supportées par votre application avant d’afficher ou publier.</p>
+
+      <div class="checkbox-list">
+        <label><input type="checkbox" checked disabled /> Nom d'utilisateur &amp; mot de passe</label>
+        <label><input type="checkbox" /> Nom d'utilisateur &amp; autre authentification</label>
+        <label><input type="checkbox" /> Nom d'utilisateur, mot de passe et autres méthodes d'authentification</label>
+        <label><input type="checkbox" /> OAuth (Google, Facebook, etc.)</label>
+        <label><input type="checkbox" /> Autre (spécifiez dans la politique)</label>
+        <label><input type="checkbox" /> Mon appli ne permet pas aux utilisateurs de créer un compte</label>
+      </div>
+
+      <p class="note">Les "noms d'utilisateur" incluent les ID utilisateur, adresses e-mail ou numéros de téléphone. L'authentification couvre 2FA, OTP, biométrie et SSO.</p>
+    </section>
+
+    <footer>
+      <p class="muted">Remplacez dans ce fichier : <strong>AfricaRent</strong>, <strong>moustapha-dieng</strong>, <strong>moustaphadieng0405@gmail.com</strong>, <strong>africarent.sentech.tech</strong>, et l'URL d'action du formulaire (<code>/account/delete-request</code>) par vos valeurs réelles.</p>
+      <p class="muted">Ce formulaire enverra une requête POST à votre serveur. Sur le serveur, vérifiez l'identité (ex. confirmez l'adresse e-mail ou envoyez un code) avant d'exécuter toute suppression.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Validation/UX minimale côté client. Remplacer/compléter côté serveur.
+    document.getElementById('deleteForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const result = document.getElementById('formResult');
+      result.style.display = 'block';
+      result.textContent = 'Envoi en cours…';
+      const form = new FormData(this);
+      try {
+        // Envoi vers endpoint serveur. Le serveur doit renvoyer JSON {success:true,message:"..."}
+        const resp = await fetch(this.action, {
+          method: this.method,
+          headers: {'Accept':'application/json'},
+          body: form
+        });
+        const json = await resp.json().catch(()=>({success:false,message:'Réponse non JSON du serveur'}));
+        if (json.success) {
+          result.textContent = 'Demande reçue. Nous vous enverrons une confirmation par e-mail sous 7 jours ouvrés.';
+          result.style.color = 'green';
+        } else {
+          result.textContent = 'Erreur: ' + (json.message || 'Impossible de traiter la demande.');
+          result.style.color = 'darkred';
+        }
+      } catch (err) {
+        result.textContent = 'Échec de la requête : vérifiez l\'URL du serveur et la connectivité.';
+        result.style.color = 'darkred';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

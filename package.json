@@ -1,0 +1,15 @@
+{
+  "name": "demande-suppression",
+  "version": "1.0.0",
+  "description": "Demande de suppression de compte pour AfricaRent",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  }
+}
